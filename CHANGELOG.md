@@ -5,6 +5,28 @@ All notable changes to this specification package will be documented in this fil
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-12
+
+### Added
+
+- Acceptance test cases 12 (servings range scaling) and 13 (mandatory
+  calorie estimation).
+
+### Changed
+
+- Calorie estimation is now mandatory: when the source gives no calorie
+  figure, the draft always carries a per-serving estimate derived from
+  the ingredients and servings, with a 「カロリーは概算です」 note in the
+  memo. When servings are also unstated, a plausible serving count is
+  assumed from the total ingredient volume and filled in as well.
+
+### Fixed
+
+- Servings range scaling: for a range such as 「2〜3人分」, the stepper
+  now shifts both ends together (minus → 「1〜2人分」, plus →
+  「3〜4人分」) instead of lowering only the bottom end. Ingredient
+  amounts scale by the ratio of the range midpoints.
+
 ## [1.0.0] - 2026-12-06
 
 ### Added
